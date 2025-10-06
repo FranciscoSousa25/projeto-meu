@@ -1,0 +1,234 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --sidebar-w: 272px;
+  --sidebar-bg: #fafafa;
+  --border-color: #E5E7EB;
+  --text-color: #000;
+  --desc-color: #6B6666;
+  --danger-color: #E63946; /* vermelho */
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6f8;
+  color: var(--text-color);
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: var(--sidebar-bg);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 18px;
+  border-right: 1px solid var(--border-color);
+}
+
+/* ===== CABEÇALHO ===== */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+.menu-logo {
+  width: 32px;
+  height: 32px;
+}
+
+.brand-text h1 {
+  font-size: 18px;
+  color: var(--text-color);
+}
+
+.brand-desc {
+  font-size: 13px;
+  color: var(--desc-color);
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+/* ===== MENU ===== */
+.nav-main ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px; /* espaçamento entre itens */
+  padding: 0;
+  margin: 0;
+}
+
+.nav-main li {
+  width: 100%;
+}
+
+.nav-main a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-color);
+  padding: 10px 12px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  width: 100%;             /* faz o link ocupar toda a largura do menu */
+  box-sizing: border-box;  /* garante que o padding conte na largura */
+  cursor: pointer;         /* mostra o cursor de clique */
+}
+
+.nav-main a:hover,
+.nav-main a.active {
+  background: linear-gradient(to right, #4281ED, #F2731E); /* azul -> roxo */
+  color: white;
+  transform: translateX(2px); /* leve deslocamento no hover */
+}
+
+.nav-main img {
+  width: 20px;
+  height: 20px;
+  filter: none;
+}
+
+
+
+
+/* ===== RODAPÉ (USUÁRIO) ===== */
+.sidebar-footer {
+  border-top: 1px solid var(--border-color);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* espaço entre user-info e logout */
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.user-name {
+  font-weight: bold;
+  font-size: 14px;
+  color: var(--text-color);
+}
+
+.user-email {
+  color: #444;
+  font-size: 13px;
+  text-decoration: none;
+  margin-top: 2px;
+}
+
+.user-email:hover {
+  text-decoration: underline;
+}
+
+/* ===== BOTÃO SAIR ===== */
+.logout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--danger-color);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  transition: color 0.2s ease;
+  padding-left: 42px; /* 👈 alinhamento abaixo do texto do usuário */
+}
+
+.logout:hover {
+  color: #b51f29;
+}
+
+.logout-icon {
+  width: 18px;
+  height: 18px;
+  filter: none;
+}
+
+
+/* ===== CONTEÚDO PRINCIPAL ===== */
+.main-content {
+  margin-left: var(--sidebar-w);
+  padding: 40px;
+}
+
+.main-content h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+  :root {
+    --sidebar-w: 200px;
+  }
+
+  .main-content {
+    margin-left: 200px;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 12px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .brand {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .nav-main ul {
+    display: flex;
+    flex-direction: row;
+    gap: 8px; /* 👈 mantém espaçamento entre links no layout horizontal */
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+}
