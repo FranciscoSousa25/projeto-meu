@@ -4,9 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Reserved Park</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+
+  <!-- LOADING -->
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>Carregando...</p>
+  </div>
 
   <!-- Sidebar fixa -->
   <aside class="sidebar">
@@ -19,7 +25,6 @@
         </div>
       </div>
 
-      <!-- Menu -->
       <nav class="nav-main">
         <ul class="menu">
           <li><a href="#" class="active" data-page="inicio"><img src="imagens/home.png" alt=""> Início</a></li>
@@ -29,7 +34,6 @@
       </nav>
     </div>
 
-    <!-- Rodapé / Usuário -->
     <div class="sidebar-footer">
       <div class="user-info">
         <img src="imagens/user1.png" alt="Ícone do usuário" class="user-icon">
@@ -38,7 +42,6 @@
           <a class="user-email" href="mailto:josesilva@exemplo.com">josesilva@exemplo.com</a>
         </div>
       </div>
-
       <a href="#" class="logout">
         <img src="imagens/exit.png" alt="Ícone de sair" class="logout-icon">
         <span>Sair</span>
@@ -52,7 +55,7 @@
     <p>Selecione uma opção no menu para visualizar o conteúdo.</p>
   </main>
 
-  <script type="module" src="script.js"></script>
-
+  <script type="module" src="js/script.js"></script>
+  <script src="js/loading.js"></script>
 </body>
 </html>

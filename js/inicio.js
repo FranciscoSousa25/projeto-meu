@@ -1,36 +1,7 @@
-// === IMPORTA O SUPABASE ===
-import { supabase } from "./supabase.js";
 
-// === ELEMENTOS ===
-const menuLinks = document.querySelectorAll(".nav-main a");
-const mainContent = document.getElementById("main-content");
-const logoutBtn = document.querySelector(".logout");
-const userName = document.querySelector(".user-name");
-const userEmail = document.querySelector(".user-email");
-
-// === VERIFICA LOGIN ===
-const { data, error } = await supabase.auth.getUser();
-
-if (error || !data.user) {
-  // Se não estiver logado, volta pro login
-  window.location.href = "index.html";
-} else {
-  // Atualiza informações do usuário na sidebar
-  userName.textContent = data.user.name || "Usuário";
-  userEmail.textContent = data.user.email;
-  userEmail.href = `mailto:${data.user.email}`;
-}
-
-// === LOGOUT ===
-logoutBtn.addEventListener("click", async (e) => {
-  e.preventDefault();
-  await supabase.auth.signOut();
-  window.location.href = "index.html";
-});
-
-function renderInicio() {
+export function renderInicio(mainContent, nomeUsuario) {
   mainContent.innerHTML = `
-    <style>
+  <style>
       .home-container {
         font-family: "Poppins", sans-serif;
         padding: 20px;
@@ -193,7 +164,7 @@ function renderInicio() {
     </style>
 
     <div class="home-container">
-      <h1 class="home-title">Bem-vindo, <span class="user-highlight">${userName.textContent}</span>!</h1>
+      <h1 class="home-title">Bem-vindo, <span class="user-highlight">${nomeUsuario}</span>!</h1>
       <h2 class="home-subtitle">Encontre o estacionamento perfeito pra você</h2>
       
       <div class="search-container">
@@ -215,7 +186,6 @@ function renderInicio() {
     </div>
   `;
 
-  // === Inserindo os cards dinamicamente ===
   const vagas = [
     {
       nome: "Estacionamento Liberdade",
@@ -270,14 +240,12 @@ function renderInicio() {
   ];
 
   const lista = document.getElementById("vaga-lista");
-  vagas.forEach(v => {
+  vagas.forEach((v) => {
     const card = document.createElement("div");
     card.classList.add("card");
 
     const estrelas = "⭐".repeat(v.estrelas);
-    const featuresHTML = v.features
-      .map(f => `<span class="feature-item">${f}</span>`)
-      .join("");
+    const featuresHTML = v.features.map((f) => `<span class="feature-item">${f}</span>`).join("");
 
     card.innerHTML = `
       <img src="${v.img}" alt="${v.nome}">
@@ -301,9 +269,7 @@ function renderInicio() {
               <span>${v.preco}</span>
             </div>
           </div>
-          <div class="features">
-            ${featuresHTML}
-          </div>
+          <div class="features">${featuresHTML}</div>
         </div>
         <div class="price">${v.reserva}</div>
       </div>
@@ -312,44 +278,3 @@ function renderInicio() {
     lista.appendChild(card);
   });
 }
-
-function renderVagas() {
-  mainContent.innerHTML = `
-    <h2>🅿️ Minhas Vagas</h2>
-    <p>Essas são suas reservas recentes:</p>
-    <ul>
-      <li>Estacionamento Central — 10/10/2025, 14h</li>
-      <li>Park Fácil — 08/10/2025, 09h</li>
-    </ul>
-  `;
-}
-
-function renderPerfil() {
-  mainContent.innerHTML = `
-    <h2>👤 Perfil do Usuário</h2>
-    <p><strong>Nome:</strong> José Silva</p>
-    <p><strong>Email:</strong> josesilva@exemplo.com</p>
-    <button class="btn-reservar">Editar Perfil</button>
-  `;
-}
-
-// ==== ROTEADOR ====
-const paginas = {
-  inicio: renderInicio,
-  vagas: renderVagas,
-  perfil: renderPerfil
-};
-
-// ==== CLIQUE NOS LINKS ====
-menuLinks.forEach(link => {
-  link.addEventListener('click', e => {
-    e.preventDefault();
-    menuLinks.forEach(item => item.classList.remove('active'));
-    link.classList.add('active');
-    const page = link.getAttribute('data-page');
-    if (paginas[page]) paginas[page]();
-  });
-});
-
-// ==== Página inicial ====
-renderInicio();
