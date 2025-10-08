@@ -1,5 +1,7 @@
-// === IMPORTA O SUPABASE ===
-import { supabase } from "./supabase.js";
+// === IMPORTA O FIREBASE DO SEU ARQUIVO ===
+import { auth } from "./firebase.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
 import { renderInicio } from "./inicio.js";
 import { renderVagas } from "./vagas.js";
 import { renderPerfil } from "./perfil.js";
@@ -12,25 +14,29 @@ const userName = document.querySelector(".user-name");
 const userEmail = document.querySelector(".user-email");
 
 // === VERIFICA LOGIN ===
-const { data, error } = await supabase.auth.getUser();
+onAuthStateChanged(auth, (user) => {
+  if (!user) {
+    // Se não estiver logado, volta pro login
+    window.location.href = "index.html";
+  } else {
+    // Atualiza informações do usuário na sidebar
+    userName.textContent = user.displayName || "Usuário";
+    userEmail.textContent = user.email;
+    userEmail.href = `mailto:${user.email}`;
 
-if (error || !data.user) {
-  // Se não estiver logado, volta pro login
-  window.location.href = "index.html";
-} else {
-  // Atualiza informações do usuário na sidebar
-  userName.textContent = data.user.name || "Usuário";
-  userEmail.textContent = data.user.email;
-  userEmail.href = `mailto:${data.user.email}`;
-}
-
-// === LOGOUT ===
-logoutBtn.addEventListener("click", async (e) => {
-  e.preventDefault();
-  await supabase.auth.signOut();
-  window.location.href = "index.html";
+    // Renderiza a página inicial
+    renderInicio(mainContent, userName.textContent);
+  }
 });
 
+// === LOGOUT ===
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", async (e) => {
+    e.preventDefault();
+    await signOut(auth);
+    window.location.href = "index.html";
+  });
+}
 
 // ==== ROTEADOR ====
 const paginas = {
@@ -41,14 +47,11 @@ const paginas = {
 
 // ==== CLIQUE NOS LINKS ====
 menuLinks.forEach(link => {
-  link.addEventListener('click', e => {
+  link.addEventListener("click", e => {
     e.preventDefault();
-    menuLinks.forEach(item => item.classList.remove('active'));
-    link.classList.add('active');
-    const page = link.getAttribute('data-page');
+    menuLinks.forEach(item => item.classList.remove("active"));
+    link.classList.add("active");
+    const page = link.getAttribute("data-page");
     if (paginas[page]) paginas[page]();
   });
 });
-
-// ==== Página inicial ====
-renderInicio(mainContent, userName.textContent);

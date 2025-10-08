@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Criar Conta - Reserved Park</title>
+  <link rel="stylesheet" href="css/login.css" />
+  <script type="module" src="/js/register.js"></script>
+</head>
+<body class="login-body">
+
+  <div class="login-container">
+    <h1>🚗 Reserved Park</h1>
+    <p>Crie sua conta</p>
+
+    <form id="register-form">
+      <input type="text" id="name" placeholder="Nome completo" required>
+      <input type="email" id="email" placeholder="E-mail" required>
+      <input type="tel" id="phone" placeholder="Celular (com DDD)" required>
+      <input type="text" id="cpf" placeholder="CPF" required maxlength="14">
+      <input type="password" id="password" placeholder="Senha" required>
+      <button type="submit">Cadastrar</button>
+    </form>
+
+    <p>Já tem uma conta? <a href="index.html">Entrar</a></p>
+    <p id="msg" class="msg"></p>
+  </div>
+
+</body>
+</html>
