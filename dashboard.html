@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reserved Park</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Sidebar fixa -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <img src="imagens/Logo.svg" alt="Ícone do menu" class="menu-logo">
+        <div class="brand-text">
+          <h1>Reserved Park</h1>
+          <p class="brand-desc">Encontre sua vaga</p>
+        </div>
+      </div>
+
+      <!-- Menu -->
+      <nav class="nav-main">
+        <ul class="menu">
+          <li><a href="#" class="active" data-page="inicio"><img src="imagens/home.png" alt=""> Início</a></li>
+          <li><a href="#" data-page="vagas"><img src="imagens/calendar.png" alt=""> Minhas Reservas</a></li>
+          <li><a href="#" data-page="perfil"><img src="imagens/person.png" alt=""> Perfil</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Rodapé / Usuário -->
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <img src="imagens/user1.png" alt="Ícone do usuário" class="user-icon">
+        <div class="user-text">
+          <p class="user-name">José Silva</p>
+          <a class="user-email" href="mailto:josesilva@exemplo.com">josesilva@exemplo.com</a>
+        </div>
+      </div>
+
+      <a href="#" class="logout">
+        <img src="imagens/exit.png" alt="Ícone de sair" class="logout-icon">
+        <span>Sair</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Conteúdo -->
+  <main class="main-content" id="main-content">
+    <h2>Bem-vindo!</h2>
+    <p>Selecione uma opção no menu para visualizar o conteúdo.</p>
+  </main>
+
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>

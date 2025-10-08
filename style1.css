@@ -1,0 +1,57 @@
+/* ===== LOGIN ===== */
+.login-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(to right, #60a5fa, #7c3aed);
+  color: #fff;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.login-container {
+  background: white;
+  color: #333;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  text-align: center;
+  width: 320px;
+}
+
+.login-container h1 {
+  margin-bottom: 10px;
+  color: #7c3aed;
+}
+
+.login-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-container input {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.login-container button {
+  background: linear-gradient(to right, #60a5fa, #7c3aed);
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-container button:hover {
+  opacity: 0.9;
+}
+
+.msg {
+  margin-top: 10px;
+  font-size: 14px;
+}
