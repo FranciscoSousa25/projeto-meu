@@ -1,8 +1,8 @@
 export const firebaseConfig = {
-  apiKey: "AIzaSyD9pFbxNEzljnOZ7WDQ11i1noul90WdWH8",
-  authDomain: "myfirstproject-9abd2.firebaseapp.com",
-  projectId: "myfirstproject-9abd2",
-  storageBucket: "myfirstproject-9abd2.firebasestorage.app",
-  messagingSenderId: "390430711125",
-  appId: "1:390430711125:web:6fecf85bf712f7e7a223dc",
+  apiKey: "SUA_API_KEY",
+  authDomain: "seu-projeto.firebaseapp.com",
+  projectId: "seu-projeto",
+  storageBucket: "seu-projeto.appspot.com",
+  messagingSenderId: "000000000000",
+  appId: "1:000000000000:web:0000000000000000000000",
 };
