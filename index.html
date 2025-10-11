@@ -1,31 +1,81 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login - Reserved Park</title>
-  <link rel="stylesheet" href="css/login.css" />
-  <script type="module" src="/js/firebase.js"></script>
-  <script type="module" src="/js/login.js"></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Reserved Park</title>
+    <link rel="stylesheet" href="css/login.css" />
+    <!-- Ícones Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
 
-</head>
-<body class="login-body">
+    <script type="module" src="/js/firebase.js"></script>
+    <script type="module" src="/js/login.js"></script>
+  </head>
+  <body class="login-body">
+    <div class="login-container">
+      <!-- Metade esquerda - imagem -->
+      <div class="login-left">
+        <img src="imagens/parking.jpg" alt="Imagem de estacionamento" />
+      </div>
 
-  <div class="login-container">
-    <h1>🚗 Reserved Park</h1>
-    <p>Entre com seu e-mail e senha</p>
+      <!-- Metade direita - formulário -->
+      <div class="login-right">
+        <div class="login-box">
+          <div class="login-header">
+            <h1>Bem-vindo de volta!</h1>
+            <p>Entre com seu e-mail e senha</p>
+          </div>
 
-    <form id="login-form">
-      <input type="email" id="email" placeholder="E-mail" required>
-      <input type="password" id="password" placeholder="Senha" required>
-      <button type="submit">Entrar</button>
-    </form>
+          <form id="login-form">
+            <label for="email">E-mail*</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Entre com seu E-mail"
+              required
+            />
 
-    <p>Não tem uma conta? <a href="register.html">Crie uma</a></p>
+            <label for="password">Senha*</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Entre com sua Senha"
+              required
+            />
 
+            <div class="login-options">
+              <label
+                ><input type="checkbox" id="remember" /> Lembre-se de mim</label
+              >
+              <a href="#" class="forgot">Esqueceu a senha?</a>
+            </div>
 
-    <p id="msg" class="msg"></p>
-  </div>
+            <button type="submit" class="btn-login">Entrar</button>
 
-</body>
+            <div class="divider">
+              <span>ou</span>
+            </div>
+
+            <div class="social-login">
+              <button class="social-btn-circle google">
+                <img src="imagens/google.png" alt="Imagem de googles" />
+              </button>
+
+              <button class="social-btn-circle facebook">
+                <i class="fab fa-facebook-f"></i>
+              </button>
+            </div>
+          </form>
+
+          <p class="register-text">
+            Não tem uma conta? <a href="register.html">Crie uma</a>
+          </p>
+          <p id="msg" class="msg"></p>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>
