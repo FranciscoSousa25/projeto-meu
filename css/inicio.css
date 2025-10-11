@@ -1,0 +1,402 @@
+.home-container {
+        font-family: "Poppins", sans-serif;
+        padding: 20px;
+      }
+
+      .home-title {
+        font-size: 44px;
+        color: #000000ff;
+      }
+
+      .home-subtitle {
+        font-size: 20px;
+        color: #828282;
+        margin-bottom: 20px;
+      }
+
+      /* === BARRA DE PESQUISA === */
+      .search-container {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        align-items: center;
+      }
+
+      .search-input, .search-filter {
+        padding: 16px 10px 16px 34px;
+        border: 2px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        background-repeat: no-repeat;
+        background-position: 10px center;
+        background-size: 16px;
+      }
+
+      .search-input {
+        flex: 1;
+        background-image: url('../imagens/lupa.png');
+      }
+
+      .search-filter {
+        background-image: url('../imagens/filter.png');
+      }
+
+      .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 20px 0 10px;
+      }
+
+      .section-title {
+        font-size: 18px;
+        color: #333;
+      }
+
+      .section-highlight {
+        background-color: #16B960;
+        color: white;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+
+      /* === CARD DE ESTACIONAMENTO === */
+      .card {
+        display: flex;
+        flex-direction: row;
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        overflow: hidden;
+        margin-bottom: 20px;
+      }
+
+      .card img {
+        width: 200px;
+        height: auto;
+        object-fit: cover;
+      }
+
+      .card-content {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .header h2 {
+        margin: 0;
+        font-size: 20px;
+        color: #333;
+      }
+
+      .stars {
+        color: #FFD700;
+        font-size: 18px;
+      }
+
+      .info {
+        margin-top: 6px;
+        color: #666;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .info-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .info-item img {
+        width: 16px;
+        height: 16px;
+        object-fit: contain;
+      }
+
+      .features {
+        margin-top: 12px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .feature-item {
+        border: 1px solid #D9D9D9;
+        background-color: #F4F4F4;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+        color: #444;
+      }
+
+      .price {
+        background-color: #16B960;
+        color: #fff;
+        font-weight: bold;
+        text-align: center;
+        padding: 10px;
+        border-radius: 6px;
+        margin-top: 14px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+      }
+
+      .price:hover {
+        background-color: #4fc265;
+      }
+
+      /* ===== MODAL ===== */
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+
+      .overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .reserva-card {
+        width: 90%;
+        max-width: 650px;
+        max-height: 90vh;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        animation: fadeIn 0.3s ease;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      }
+
+      .reserva-card img.header-img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+        display: block;
+      }
+
+      .icon-top {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        width: 40px;
+        height: 40px;
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 16px;
+        right: 20px;
+        width: 32px;
+        height: 32px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+
+      .close-btn:hover {
+        transform: scale(1.1);
+      }
+
+      .modal-content {
+        padding: 24px 30px;
+        overflow-y: auto;
+        flex: 1;
+        scrollbar-width: thin;
+        scrollbar-color: #16B960 #f0f0f0;
+      }
+
+      .modal-content::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .modal-content::-webkit-scrollbar-thumb {
+        background-color: #16B960;
+        border-radius: 10px;
+      }
+
+      /* --- INFORMACOES DO ESTACIONAMENTO --- */
+      .info-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .info-header h2 {
+        font-size: 20px;
+        color: #333;
+      }
+
+      .info-header span {
+        color: #16B960;
+        font-weight: bold;
+      }
+
+      .stars-modal {
+        margin: 10px 0;
+        color: #FFD700;
+      }
+
+      .info-item-modal {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 8px 0;
+        color: #555;
+      }
+
+      .info-item-modal img {
+        width: 18px;
+        height: 18px;
+      }
+
+      .recursos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .recursos span {
+        background: #F4F4F4;
+        border: 1px solid #D9D9D9;
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+
+      .linha {
+        border-top: 1px solid #ccc;
+        margin: 20px 0;
+      }
+
+      /* === FORMUL    RIO DE RESERVA === */
+      .form-reserva h3 {
+        font-size: 18px;
+        color: #333;
+        margin-bottom: 16px;
+        text-align: left;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        align-items: center;
+      }
+
+      .form-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .form-item label {
+        font-size: 14px;
+        color: #444;
+      }
+
+      .form-item input {
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .duration-info {
+        margin-top: 16px;
+        font-size: 15px;
+        color: #333;
+        font-weight: 500;
+      }
+
+      .duration-info .duration-value {
+        margin-left: 6px;
+        font-weight: 700;
+      }
+
+      .duration-value-error {
+        color: #d93025;
+      }
+
+      .price-summary {
+        margin-top: 8px;
+        font-size: 15px;
+        color: #333;
+        font-weight: 500;
+      }
+
+      .price-summary .price-value {
+        margin-left: 6px;
+        font-weight: 700;
+      }
+
+      .price-value-error {
+        color: #d93025;
+      }
+
+      .reserva-feedback {
+        margin-top: 12px;
+        font-size: 14px;
+        color: #16B960;
+        font-weight: 500;
+      }
+
+      .reserva-feedback.error {
+        color: #d93025;
+      }
+
+      .btn-confirmar {
+        background-color: #16B960;
+        color: #fff;
+        border: none;
+        padding: 14px;
+        border-radius: 8px;
+        width: 100%;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background-color 0.3s;
+      }
+
+      .btn-confirmar:hover {
+        background-color: #4fc265;
+      }
+
+      @keyframes fadeIn {
+        from { transform: translateY(-10px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+
+      @media (max-width: 600px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }

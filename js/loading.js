@@ -9,5 +9,5 @@ document.addEventListener("DOMContentLoaded", () => {
   }, 800);
 });
 
-// Esconde o conteúdo até carregar
+// Esconde o conteudo ate carregar
 document.getElementById("main-content").style.display = "none";

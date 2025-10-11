@@ -36,7 +36,7 @@ body {
   border-right: 1px solid var(--border-color);
 }
 
-/* ===== CABEÇALHO ===== */
+/* ===== CABECALHO ===== */
 .brand {
   display: flex;
   align-items: center;
@@ -68,7 +68,7 @@ body {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px; /* espaçamento entre itens */
+  gap: 6px; /* espaco entre itens */
   padding: 0;
   margin: 0;
 }
@@ -93,7 +93,7 @@ body {
 
 .nav-main a:hover,
 .nav-main a.active {
-  background: linear-gradient(to right, #4281ED, #F2731E); /* azul -> roxo */
+  background: linear-gradient(to right, #4281ED, #F2731E); /* azul para laranja */
   color: white;
   transform: translateX(2px); /* leve deslocamento no hover */
 }
@@ -107,13 +107,13 @@ body {
 
 
 
-/* ===== RODAPÉ (USUÁRIO) ===== */
+/* ===== RODAPE (USUARIO) ===== */
 .sidebar-footer {
   border-top: 1px solid var(--border-color);
   padding-top: 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px; /* espaço entre user-info e logout */
+  gap: 8px; /* espaco entre user-info e logout */
 }
 
 .user-info {
@@ -152,7 +152,7 @@ body {
   text-decoration: underline;
 }
 
-/* ===== BOTÃO SAIR ===== */
+/* ===== BOTAO SAIR ===== */
 .logout {
   display: flex;
   align-items: center;
@@ -162,7 +162,7 @@ body {
   font-weight: 600;
   font-size: 13px;
   transition: color 0.2s ease;
-  padding-left: 42px; /* 👈 alinhamento abaixo do texto do usuário */
+  padding-left: 42px; /* alinhamento abaixo do texto do usuario */
 }
 
 .logout:hover {
@@ -176,7 +176,7 @@ body {
 }
 
 
-/* ===== CONTEÚDO PRINCIPAL ===== */
+/* ===== CONTEUDO PRINCIPAL ===== */
 .main-content {
   margin-left: var(--sidebar-w);
   padding: 40px;
@@ -215,7 +215,7 @@ body {
   .nav-main ul {
     display: flex;
     flex-direction: row;
-    gap: 8px; /* 👈 mantém espaçamento entre links no layout horizontal */
+    gap: 8px; /* mantem espaco entre links no layout horizontal */
   }
 
   .sidebar-footer {

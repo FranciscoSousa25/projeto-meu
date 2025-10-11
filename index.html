@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login - Reserved Park</title>
     <link rel="stylesheet" href="css/login.css" />
-    <!-- Ícones Font Awesome -->
+    <!-- Icones Font Awesome -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
     />
 
-    <script type="module" src="/js/firebase.js"></script>
-    <script type="module" src="/js/login.js"></script>
+    <script type="module" src="./js/firebase.js"></script>
+    <script type="module" src="./js/login.js"></script>
   </head>
   <body class="login-body">
     <div class="login-container">
@@ -21,7 +21,7 @@
         <img src="imagens/parking.jpg" alt="Imagem de estacionamento" />
       </div>
 
-      <!-- Metade direita - formulário -->
+      <!-- Metade direita - formulario -->
       <div class="login-right">
         <div class="login-box">
           <div class="login-header">
@@ -34,7 +34,7 @@
             <input
               type="email"
               id="email"
-              placeholder="Entre com seu E-mail"
+              placeholder="Entre com seu e-mail"
               required
             />
 
@@ -42,14 +42,15 @@
             <input
               type="password"
               id="password"
-              placeholder="Entre com sua Senha"
+              placeholder="Entre com sua senha"
               required
             />
 
             <div class="login-options">
-              <label
-                ><input type="checkbox" id="remember" /> Lembre-se de mim</label
-              >
+              <label>
+                <input type="checkbox" id="remember" />
+                Lembre-se de mim
+              </label>
               <a href="#" class="forgot">Esqueceu a senha?</a>
             </div>
 
@@ -61,7 +62,7 @@
 
             <div class="social-login">
               <button class="social-btn-circle google">
-                <img src="imagens/google.png" alt="Imagem de googles" />
+                <img src="imagens/google.png" alt="Icone do Google" />
               </button>
 
               <button class="social-btn-circle facebook">
@@ -71,7 +72,7 @@
           </form>
 
           <p class="register-text">
-            Não tem uma conta? <a href="register.html">Crie uma</a>
+            Nao tem uma conta? <a href="register.html">Crie uma</a>
           </p>
           <p id="msg" class="msg"></p>
         </div>

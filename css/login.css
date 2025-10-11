@@ -14,7 +14,7 @@
   background-color: #fff;
 }
 
-/* Container principal (metade imagem, metade formulário) */
+/* Container principal (metade imagem, metade formulario) */
 .login-container {
   display: flex;
   width: 100%;
@@ -33,7 +33,7 @@
   object-fit: cover;
 }
 
-/* --- Lado direito: formulário (login ou register) --- */
+/* --- Lado direito: formulario (login ou register) --- */
 .login-right {
   flex: 1;
   background: #ffffff;
@@ -48,13 +48,13 @@
   max-width: 400px;
 }
 
-/* --- Cabeçalho centralizado --- */
+/* --- Cabecalho centralizado --- */
 .login-header {
   text-align: center;
   margin-bottom: 35px;
 }
 
-/* Gradiente no texto do título */
+/* Gradiente no texto do titulo */
 .login-header h1 {
   font-size: 2rem;
   background: linear-gradient(90deg, #4281ED, #F2731E);
@@ -64,7 +64,7 @@
   margin-bottom: 8px;
 }
 
-/* Subtítulo com estilo solicitado */
+/* Subtitulo com estilo solicitado */
 .login-header p {
   color: #A3A3A3;
   font-weight: bold;
@@ -107,13 +107,13 @@ input:focus {
   box-shadow: 0 0 6px rgba(0, 123, 255, 0.4);
 }
 
-/* Placeholder padrão */
+/* Placeholder padrao */
 input::placeholder {
   color: #aaa;
   opacity: 1;
 }
 
-/* --- Opções lembre-se / esqueceu senha (apenas login) --- */
+/* --- Opcoes lembre-se / esqueceu senha (apenas login) --- */
 .login-options {
   display: flex;
   justify-content: space-between;
@@ -131,7 +131,7 @@ input::placeholder {
   text-decoration: underline;
 }
 
-/* --- Botões principais (Login / Cadastrar) --- */
+/* --- Botoes principais (Login / Cadastrar) --- */
 .btn-login {
   width: 100%;
   padding: 12px;
@@ -150,7 +150,7 @@ input::placeholder {
   transform: translateY(-1px);
 }
 
-/* --- Divisor “ou entre com / ou” --- */
+/* --- Divisor entre opcoes --- */
 .divider {
   position: relative;
   text-align: center;
@@ -229,7 +229,7 @@ input::placeholder {
   }
 }
 
-/* --- Login Social (versão circular) --- */
+/* --- Login social (versao circular) --- */
 .social-login {
   display: flex;
   justify-content: center;
@@ -238,7 +238,7 @@ input::placeholder {
   margin-top: 20px;
 }
 
-/* Botões circulares */
+/* Botoes circulares */
 .social-btn-circle {
   width: 50px;
   height: 50px;
