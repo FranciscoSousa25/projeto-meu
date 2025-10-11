@@ -12,6 +12,21 @@ const mainContent = document.getElementById("main-content");
 const logoutBtn = document.querySelector(".logout");
 const userName = document.querySelector(".user-name");
 const userEmail = document.querySelector(".user-email");
+const userAvatar = document.querySelector("[data-avatar]");
+
+const getInitials = (name, email) => {
+  const fallback = email ? email.split("@")[0] : "";
+  const base = (name || "").trim() || fallback.trim();
+
+  if (!base) return "US";
+
+  const parts = base.split(/\s+/).filter(Boolean);
+  if (parts.length === 1) {
+    return parts[0].slice(0, 2).toUpperCase();
+  }
+
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+};
 
 observeAuthState((user) => {
   if (!user) {
@@ -22,6 +37,9 @@ observeAuthState((user) => {
   userName.textContent = user.displayName || "Usuario";
   userEmail.textContent = user.email || "";
   userEmail.href = user.email ? `mailto:${user.email}` : "#";
+  if (userAvatar) {
+    userAvatar.textContent = getInitials(user.displayName, user.email);
+  }
 
   renderInicio(mainContent, userName.textContent);
 });

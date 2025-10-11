@@ -83,12 +83,12 @@
 
       .perfil-section-blue {
         background: linear-gradient(#ffffff, #ffffff) padding-box,
-          linear-gradient(135deg, #2563eb, #63b3ed) border-box;
+          linear-gradient(135deg, #2563eb, #f97316) border-box;
       }
 
       .perfil-section-orange {
         background: linear-gradient(#ffffff, #ffffff) padding-box,
-          linear-gradient(135deg, #f97316, #fbbf24) border-box;
+          linear-gradient(135deg, #2563eb, #f97316) border-box;
       }
 
       .perfil-section header {

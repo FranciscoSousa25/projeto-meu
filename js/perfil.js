@@ -83,6 +83,12 @@ const atualizarSidebar = (state) => {
     emailSidebar.textContent = emailTexto;
     emailSidebar.href = emailTexto !== "-" ? `mailto:${state.email}` : "#";
   }
+  const avatarSidebar = document.querySelector("[data-avatar]");
+  if (avatarSidebar) {
+    const nomeFonte = state.full_name && state.full_name.trim() ? state.full_name : "";
+    const emailFonte = state.email && state.email.trim() ? state.email : "";
+    avatarSidebar.textContent = obterIniciais(nomeFonte || emailFonte);
+  }
 };
 
 export async function renderPerfil(mainContent, usuarioAtual) {
